@@ -206,7 +206,18 @@
 
   // "Centre-right PP": the ideological label in front of a party name, as HTML (styled by .ideo in map.css).
   const escH = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const ideo = (i) => (i && i.ideology ? `<span class="ideo">${escH(i.ideology)}</span> ` : '');
+  // The database names an orientation as a noun ("Regionalism"); in front of a party it reads as an
+  // adjective ("Regionalist CC"). Labels that are already adjectives ("Centre-right") stay as they are.
+  const ADJ = { liberalism: 'liberal', conservatism: 'conservative', agrarianism: 'agrarian', democracy: 'democratic', politics: '' };
+  function asAdjective(o) {
+    const words = String(o).trim().split(/\s+/);
+    const last = words.pop(), low = last.toLowerCase();
+    let adj = low in ADJ ? ADJ[low] : /isms?$/i.test(last) ? last.replace(/isms?$/i, 'ist') : null;
+    if (adj === null) return o;
+    if (adj && last[0] === last[0].toUpperCase()) adj = adj[0].toUpperCase() + adj.slice(1);
+    return words.concat(adj ? [adj] : []).join(words.length && adj && /(conservative|democratic)$/i.test(adj) ? '-' : ' ');
+  }
+  const ideo = (i) => (i && i.ideology ? `<span class="ideo">${escH(asAdjective(i.ideology))}</span> ` : '');
 
-  window.ES_PARTIES = { info, byId, ideo, members, profile, gov, GROUP_COLORS, EUROPARTY_COLORS, ready: readyOrTimeout };
+  window.ES_PARTIES = { info, byId, ideo, asAdjective, members, profile, gov, GROUP_COLORS, EUROPARTY_COLORS, ready: readyOrTimeout };
 })();
