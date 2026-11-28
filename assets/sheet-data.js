@@ -92,7 +92,7 @@
   // current or last form, so its Europarty colour and EP-group ring come from the party database.
   const HISTORY_IDS = [
     [/^PSOE/, 'ES477727', 'S&D'], [/^PP$/, 'ES570927', 'EPP'], [/^IU$/, 'ES269206', 'LEFT'], [/^Podemos/, 'ES976941', 'LEFT'],
-    [/^Sumar/, 'ALA434', 'Greens/EFA'], [/^CDS/, 'ES999955', 'RE'], [/^Cs$/, 'ES283310', 'RE'], [/^UPyD/, 'ES999954', 'RE'],
+    [/^Sumar/, 'ALA434', 'Greens/EFA'], [/^CDS/, 'ES999928', 'RE'], [/^Cs$/, 'ES283310', 'RE'], [/^UPyD/, 'ES999954', 'RE'],
     [/^VOX/, 'ES867108', 'PfE'], [/^ERC/, 'ES678120', 'Greens/EFA'], [/^JxCat|^CiU|^Junts/, 'ES731801', 'NI'],
     [/^EAJ-PNV|^PNV/, 'ES103956', 'RE'], [/^EH Bildu|^Amaiur/, 'ES120670', 'LEFT'], [/^BNG/, 'ES014003', 'Greens/EFA'],
     [/^CCa/, 'ES319562', '*'], [/^CHA/, 'ES163146', 'Greens/EFA'], [/^HB$/, 'ES999953', '*'], [/^PA\b/, 'ES999952', 'Greens/EFA'],
