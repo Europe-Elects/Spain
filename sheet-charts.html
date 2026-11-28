@@ -339,6 +339,12 @@
   function dateOf(label) {
     const k = String(label).trim().replace(/\s+/g, ' ');
     if (ELECTION_DATES[k]) return new Date(ELECTION_DATES[k] + 'T12:00:00Z');
+    // the same year written another way: "2019 I", "2019-II", "2019 (1)", "2019 (2)", "2019 (l)"
+    const two = /^(\d{4})\s*[-(]?\s*(II|I|l{1,2}|1|2)\s*\)?$/i.exec(k);
+    if (two) {
+      const n = /^(II|ll|2)$/i.test(two[2]) ? 'II' : 'I', key = `${two[1]} (${n})`;
+      if (ELECTION_DATES[key]) return new Date(ELECTION_DATES[key] + 'T12:00:00Z');
+    }
     const m = /(\d{4})/.exec(k);
     return m ? new Date(`${m[1]}-07-01T12:00:00Z`) : null;
   }
@@ -432,9 +438,13 @@
     const W = 900, H = 400, m = { t: 14, r: 16, b: 30, l: 44 };
     const ih = H - m.t - m.b;
     const ax = timeAxis(els.map((e) => +e.d), m.l, W - m.r, 0.9);
-    let minGap = Infinity;
-    for (let i = 1; i < els.length; i++) minGap = Math.min(minGap, (els[i].d - els[i - 1].d) / YEAR_MS);
-    const bw = Math.max(6, Math.min(30, (isFinite(minGap) ? minGap : 4) * ax.pxPerYear * 0.82));
+    // Each bar as wide as the room to its neighbours allows (up to 34px): full-term bars are wide and easy to
+    // read; the elections only months apart (2015/2016, April/November 2019) get narrower bars so they don't overlap.
+    const xs = els.map((e) => ax.x(+e.d));
+    const bws = xs.map((x, i) => {
+      const gap = Math.min(i > 0 ? x - xs[i - 1] : Infinity, i < xs.length - 1 ? xs[i + 1] - x : Infinity);
+      return Math.max(6, Math.min(34, (isFinite(gap) ? gap : 60) * 0.86));
+    });
     const y = (v) => m.t + ih - (v / top) * ih;
     let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(view.title)}">`;
     s += '<g class="grid axis">';
@@ -444,7 +454,7 @@
     ax.ticks.forEach((t) => { s += `<text x="${t.x}" y="${H - m.b + 18}" text-anchor="middle">${t.yr}</text>`; });
     s += '</g>';
     els.forEach((e, i) => {
-      const cx = ax.x(+e.d);
+      const cx = xs[i], bw = bws[i];
       let acc = 0;
       series.forEach((sr) => {
         const v = sr.vals[i];
