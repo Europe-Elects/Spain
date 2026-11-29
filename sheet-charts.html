@@ -328,8 +328,10 @@
       const out = [];
       for (let k = r + 1; k < g.length; k++) {
         const y = g[k][yc], t = pct(g[k][tc]);
-        if (!y || /^year$/i.test(y) || t == null) continue;
-        out.push({ year: y, t, t14: c14 >= 0 ? pct(g[k][c14]) : null, t18: c18 >= 0 ? pct(g[k][c18]) : null });
+        const t14 = c14 >= 0 ? pct(g[k][c14]) : null, t18 = c18 >= 0 ? pct(g[k][c18]) : null;
+        // election day: a row with only the 2 PM (or 6 PM) figure so far still counts
+        if (!y || /^year$/i.test(y) || (t == null && t14 == null && t18 == null)) continue;
+        out.push({ year: y, t, t14, t18 });
       }
       if (out.length) return out;
     }
@@ -403,11 +405,19 @@
       rows.forEach((r) => { if (r[k] != null) s += `<circle cx="${ax.x(+r.d)}" cy="${y(r[k])}" r="${k === 't' ? 4 : 3.2}" fill="${col}" stroke="#fff" stroke-width="1.5"/>`; });
     });
     rows.forEach((r, i) => {
-      const cx = ax.x(+r.d), cy = y(r.t);
-      // final-turnout labels; elections a few months apart put theirs above and below the line
-      const close = (j) => rows[j] && Math.abs(rows[j].d - r.d) < 1.2 * YEAR_MS;
-      const below = close(i - 1) && !close(i - 2) ? (rows[i - 1].t >= r.t) : false;
-      s += `<text class="barlbl" x="${cx}" y="${below ? cy + 18 : cy - 10}">${fmt(r.t)}%</text>`;
+      const cx = ax.x(+r.d);
+      if (r.t == null) {
+        // election day, before the final figure: label the latest update (6 PM, else 2 PM)
+        const k = r.t18 != null ? 't18' : 't14', lab = k === 't18' ? '6 PM' : '2 PM';
+        const edge = cx > W - m.r - 60;   // near the right edge: end the label at the point
+        s += `<text class="barlbl" x="${edge ? cx + 4 : cx}" y="${y(r[k]) - 10}"${edge ? ' style="text-anchor:end"' : ''}>${fmt(r[k])}% at ${lab}</text>`;
+      } else {
+        const cy = y(r.t);
+        // final-turnout labels; elections a few months apart put theirs above and below the line
+        const close = (j) => rows[j] && rows[j].t != null && Math.abs(rows[j].d - r.d) < 1.2 * YEAR_MS;
+        const below = close(i - 1) && !close(i - 2) ? (rows[i - 1].t >= r.t) : false;
+        s += `<text class="barlbl" x="${cx}" y="${below ? cy + 18 : cy - 10}">${fmt(r.t)}%</text>`;
+      }
       s += `<rect class="hit" x="${cx - 12}" y="${m.t}" width="24" height="${ih}" fill="transparent" data-i="${i}"/>`;
     });
     s += '</svg>';
