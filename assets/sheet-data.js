@@ -105,9 +105,19 @@
     [/^CUP/, 'ES736926', '*'], [/^¡?TE!?|^EXISTE/, 'ES277143', '*'],
   ];
 
+  // Pollsters write the same list differently ("FA (+ confluences)", "Sumar + allies", "vox"): match without
+  // a trailing "(+ …)" / "+ allies" note and without regard to case.
+  const KEY_LC = Object.fromEntries(Object.entries(SHEET_KEYS).map(([k, v]) => [k.toLowerCase(), v]));
+  const sheetKey = (name) => {
+    const n = String(name || '').trim();
+    if (SHEET_KEYS[n]) return SHEET_KEYS[n];
+    const bare = n.replace(/\s*\(\s*\+[^)]*\)\s*$/, '').replace(/\s*\+\s*(allies|confluences?)\s*$/i, '').trim();
+    return SHEET_KEYS[bare] || KEY_LC[bare.toLowerCase()] || KEY_LC[n.toLowerCase()];
+  };
+
   function party(name) {
     const ES = window.ES_PARTIES;
-    const key = SHEET_KEYS[name];
+    const key = sheetKey(name);
     if (key && ES) return ES.info(key);
     const e = EXTRA[name];
     if (e && e.color) return { label: e.label, id: null, tag: '', groupLabel: '', bracket: '', groups: [], color: e.color, color2: null, ring: null };
