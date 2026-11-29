@@ -110,8 +110,9 @@
   }
 
   // The live maps file: the collector's reduced copy for the public maps, in its own
-  // storage account behind Cloudflare (never the client's feed), refreshed every 5 minutes.
-  const LIVE_URL = 'https://data.europeelects.eu/maps/spain_2026_maps.json';
+  // storage account (never the client's feed), refreshed every 5 minutes; anonymous read,
+  // CORS limited to the Europe Elects sites.
+  const LIVE_URL = 'https://eespainmaps.blob.core.windows.net/maps/spain_2026_maps.json';
   let liveSeen = false;
 
   // The live file once it exists, the demo until then. After the live file has loaded

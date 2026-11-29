@@ -204,7 +204,7 @@
   document.querySelectorAll('iframe[data-src]').forEach((f) => lazy.observe(f));
   // Map and hemicycle: 2023 until the first 2026 results are in the live file, then 2026
   // (checked every minute). ?year= on the dashboard's address fixes it either way.
-  const LIVE_URL = 'https://data.europeelects.eu/maps/spain_2026_maps.json';
+  const LIVE_URL = 'https://eespainmaps.blob.core.windows.net/maps/spain_2026_maps.json';
   const fixedYear = pass.get('year');
   let year = fixedYear || '2023';
   const withYear = (src) => { const u = withPass(src); return /[?&]year=/.test(u) ? u : u + '&year=' + year; };

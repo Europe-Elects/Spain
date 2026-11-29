@@ -27,12 +27,12 @@ the 2023 demo `spain_2023_seats_demo.json`, built by `demo_2023.py` in the priva
 repo.
 
 The vote, swing and turnout pages read one maps file: the live one,
-`https://data.europeelects.eu/maps/spain_2026_maps.json`, once it exists, else the demo
+`https://eespainmaps.blob.core.windows.net/maps/spain_2026_maps.json`, once it exists, else the demo
 `spain_2023_results_demo.json` (built by `demo_2023_results.py` in the collector repo);
 `?data=<file>.json` swaps in another file next to the pages. Once the live file has loaded,
 a failed refresh keeps the map as it is instead of falling back to the demo. The live file
 is the collector's reduced copy for these maps: Congress and turnout only, uploaded every
-5 minutes to its own storage account (`eespainmaps`, container `maps`) behind Cloudflare,
+5 minutes to its own storage account (`eespainmaps`, container `maps`, anonymous read, CORS for the Europe Elects sites),
 and never the client's feed. Each area row: `name`, party shares by key (as in `parties`),
 `turnout` (official, with the vote from abroad), `t14`, `t18`, `t20` (resident voters only,
 as the ministry reports on the night), optionally `counted_pct`, and for swing `prev`
