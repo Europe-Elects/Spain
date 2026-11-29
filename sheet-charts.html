@@ -197,6 +197,17 @@
     return rows;
   }
 
+  // Position on the left-right scale (0 = far left … 10 = far right) for ordering parties.
+  const LR_IDEOLOGY = [[/far-left/i, 0], [/left-wing|^left$/i, 1], [/diverse left/i, 2], [/green/i, 2.5], [/centre-left|social democra/i, 3],
+    [/regional/i, 4.5], [/centris|centre$|^diverse$/i, 5], [/liberal/i, 5.5], [/christian democra/i, 6.5], [/centre-right/i, 7],
+    [/diverse right/i, 7.5], [/national conserv|conservat/i, 8], [/right-wing|^right$/i, 9], [/far-right/i, 10]];
+  const LR_GROUP = { LEFT: 1, 'Greens/EFA': 2.5, 'S&D': 3, RE: 5.5, NI: 5, '*': 5, EPP: 7, ECR: 8, PfE: 9, ESN: 10 };
+  function lr(p) {
+    const hit = p.ideology && LR_IDEOLOGY.find(([re]) => re.test(p.ideology));
+    if (hit) return hit[1];
+    const g = (p.groups || [])[0];
+    return g in LR_GROUP ? LR_GROUP[g] : 5;
+  }
   const openLists = new Set();
   function renderParties(g) {
     const rows = partyTable(g).filter((x) => x.v != null || x.s != null);
@@ -210,7 +221,9 @@
     let html = '';
     if (totalSeats) {
       html += '<div class="strip-wrap"><div class="strip">';
-      rows.filter((x) => x.s).forEach((x) => {
+      // the seat bar runs left to right like a parliament: by the party's ideological label in the database,
+      // else by its EP group; within the same place, larger parties first (the table below stays by size)
+      rows.filter((x) => x.s).sort((a, b) => lr(party(a.name)) - lr(party(b.name)) || b.s - a.s).forEach((x) => {
         const p = party(x.name);
         html += `<span data-k="${esc(x.name)}" style="width:${(x.s / SEATS) * 100}%;background:${fill(p)}"></span>`;
       });
