@@ -19,6 +19,7 @@
   const TABS = {
     projection:    0,
     projection2:   164377327,
+    projection3:   1348879886,
     results:       43673423,
     provinces:     203592599,
     turnout:       365693514,
@@ -116,8 +117,8 @@
     return { label: short, tag: '', groupLabel: '', bracket: '', groups: ['*'], color: '#8A9099', color2: null, ring: null };
   }
 
-  // The two election-day polls (projection tabs): names shown on the page. Fill in the pollsters.
-  const POLL_NAMES = { projection: 'Election-day poll 1', projection2: 'Election-day poll 2' };
+  // The election-day polls (projection tabs): the pollster's name, shown as the panel title.
+  const POLL_NAMES = { projection: 'SocioMétrica', projection2: 'Sigma Dos', projection3: 'GESOP' };
 
   window.ES_SHEET = { load, num, isPct, party, TABS, POLL_NAMES };
 })();
