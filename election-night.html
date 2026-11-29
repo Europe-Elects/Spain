@@ -107,20 +107,25 @@
     <span class="status" id="status"><i></i><span>Polls close at 20:00 Madrid time</span><span class="upd">Polls, results and maps update every minute</span></span>
   </div>
 
-  <section class="panel span-4 poll" id="pollPanel1" hidden>
+  <section class="panel span-6 poll" id="pollPanel1" hidden>
     <div class="panel-head"><h2 id="poll1">SocioMétrica</h2><span class="note">Poll, not results</span>
       <button class="fold" type="button" aria-expanded="true" hidden>Hide</button></div>
     <div class="body"><iframe data-src="sheet-charts.html?view=projection&embed=1" title="SocioMétrica election-day poll" style="height:520px"></iframe></div>
   </section>
-  <section class="panel span-4 poll" id="pollPanel2" hidden>
+  <section class="panel span-6 poll" id="pollPanel2" hidden>
     <div class="panel-head"><h2 id="poll2">Sigma Dos</h2><span class="note">Poll, not results</span>
       <button class="fold" type="button" aria-expanded="true" hidden>Hide</button></div>
     <div class="body"><iframe data-src="sheet-charts.html?view=projection2&embed=1" title="Sigma Dos election-day poll" style="height:520px"></iframe></div>
   </section>
-  <section class="panel span-4 poll" id="pollPanel3" hidden>
+  <section class="panel span-6 poll" id="pollPanel3" hidden>
     <div class="panel-head"><h2 id="poll3">GESOP</h2><span class="note">Poll, not results</span>
       <button class="fold" type="button" aria-expanded="true" hidden>Hide</button></div>
     <div class="body"><iframe data-src="sheet-charts.html?view=projection3&embed=1" title="GESOP election-day poll" style="height:520px"></iframe></div>
+  </section>
+  <section class="panel span-6 poll" id="pollPanel4" hidden>
+    <div class="panel-head"><h2 id="poll4">Election-day poll 4</h2><span class="note">Poll, not results</span>
+      <button class="fold" type="button" aria-expanded="true" hidden>Hide</button></div>
+    <div class="body"><iframe data-src="sheet-charts.html?view=projection4&embed=1" title="Election-day poll 4" style="height:520px"></iframe></div>
   </section>
 
   <section class="panel span-7">
@@ -267,7 +272,7 @@
 
   // ---- poll names, and the status line: waiting / polls published / results
   const { load, num, POLL_NAMES } = window.ES_SHEET;
-  const POLL_IDS = [['pollPanel1', 'poll1', 'projection'], ['pollPanel2', 'poll2', 'projection2'], ['pollPanel3', 'poll3', 'projection3']];
+  const POLL_IDS = [['pollPanel1', 'poll1', 'projection'], ['pollPanel2', 'poll2', 'projection2'], ['pollPanel3', 'poll3', 'projection3'], ['pollPanel4', 'poll4', 'projection4']];
   if (POLL_NAMES) POLL_IDS.forEach(([, h, tab]) => { if (POLL_NAMES[tab]) $(h).textContent = POLL_NAMES[tab]; });
   // A poll or result counts as published when its table (the row with "Party", and a "vote" column)
   // has figures for at least three parties. Anything else on the tab (e.g. the turnout table) doesn't count.
