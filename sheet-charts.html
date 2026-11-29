@@ -136,6 +136,8 @@
     projection2: { tab: 'projection2', title: 'Spain · National parliament election (lower house)', sub: `${POLLS.projection2 || 'Election-day poll 2'} · vote share and seat estimate · 350 seats, 176 for a majority`, render: renderParties },
     projection3: { tab: 'projection3', title: 'Spain · National parliament election (lower house)', sub: `${POLLS.projection3 || 'Election-day poll 3'} · vote share and seat estimate · 350 seats, 176 for a majority`, render: renderParties },
     projection4: { tab: 'projection4', title: 'Spain · National parliament election (lower house)', sub: `${POLLS.projection4 || 'Election-day poll 4'} · vote share and seat estimate · 350 seats, 176 for a majority`, render: renderParties },
+    projection5: { tab: 'projection5', title: 'Spain · National parliament election (lower house)', sub: `${POLLS.projection5 || 'Election-day poll 5'} · vote share and seat estimate · 350 seats, 176 for a majority`, render: renderParties },
+    projection6: { tab: 'projection6', title: 'Spain · National parliament election (lower house)', sub: `${POLLS.projection6 || 'Election-day poll 6'} · vote share and seat estimate · 350 seats, 176 for a majority`, render: renderParties },
     results: { tab: 'results', title: 'Spain · National parliament election (lower house)', sub: 'Congress results · vote share and seats, change against 2023', render: renderParties },
     provinces: { tab: 'provinces', title: 'Spain · National parliament election (lower house)', sub: 'Congress seats by constituency · 50 provinces and the cities of Ceuta and Melilla', render: renderProvinces },
     turnout: { tab: 'turnout', title: 'Spain · National parliament elections', sub: 'Turnout at each national parliament election, at its real date', render: renderTurnout },
@@ -575,7 +577,7 @@
   }
   refresh();
   // Projection and results change through the night; history doesn't.
-  if (/^(projection[234]?|results|provinces|turnout)$/.test(VIEW)) setInterval(refresh, 60000);
+  if (/^(projection\d?|results|provinces|turnout)$/.test(VIEW)) setInterval(refresh, 60000);
 })();
 </script>
 </body>
