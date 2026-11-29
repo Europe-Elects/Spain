@@ -102,18 +102,24 @@
   }
 
   async function init() {
-    year = yearTabs(document.getElementById('yearTabs'), y => { year = y; timeChosen = false; mode = 'level'; refresh(); });
-    level = levelTabs(document.getElementById('levelTabs'), ['regions', 'provinces'],
-                      lv => { level = lv; render(); });
-    await refresh();
+    year = yearTabs(document.getElementById('yearTabs'), y => { year = y; timeChosen = false; mode = 'level'; refresh(true); });
+    await refresh(true);
     autoRefresh(refresh, 60000);
   }
 
-  async function refresh() {
+  // `tabs`: rebuild the level tabs (on start and when the year changes), and when the
+  // municipalities appear in or leave the file.
+  async function refresh(tabs) {
     const y = year;
     const d = await loadYear(y, DATA_URL);
     if (y !== year) return;  // the year changed while this was loading
+    const hadMunis = !!(data && data.municipalities);
     data = d;
+    if (tabs === true || hadMunis !== !!data.municipalities) {
+      level = levelTabs(document.getElementById('levelTabs'),
+                        ['regions', 'provinces'].concat(data.municipalities ? ['municipalities'] : []),
+                        lv => { level = lv; render(); });
+    }
     // Follow the latest update until the reader picks a time themselves.
     if (!timeChosen) time = ([...TIMES].reverse().find(t => hasTime(t.key)) || TIMES[0]).key;
     await render();
@@ -238,7 +244,8 @@
 
   function showTooltip(e, s, row) {
     const tt = document.getElementById('tooltip');
-    let html = `<h3>${row ? row.name : s.name}</h3>`;
+    // Municipalities: the map's own spelling (the ministry's file has them in capitals).
+    let html = `<h3>${level === 'municipalities' || !row ? s.name : row.name}</h3>`;
     if (row && TIMES.some(t => val(row, t.key) !== null || val(row, 'prev_' + t.key) !== null)) {
       const withPrev = TIMES.some(t => val(row, 'prev_' + t.key) !== null);
       html += `<table class="tt-table"><tr><th></th><th>${isDemo(data) ? '2023' : '2026'}</th>`
