@@ -21,6 +21,8 @@
     projection2:   164377327,
     projection3:   1348879886,
     projection4:   997729783,
+    projection5:   1343866792,
+    projection6:   1964799972,
     results:       43673423,
     provinces:     203592599,
     turnout:       365693514,
@@ -129,7 +131,8 @@
   }
 
   // The election-day polls (projection tabs): the pollster's name, shown as the panel title.
-  const POLL_NAMES = { projection: 'SocioMétrica', projection2: 'Sigma Dos', projection3: 'GESOP', projection4: 'Election-day poll 4' };
+  const POLL_NAMES = { projection: 'SocioMétrica', projection2: 'Sigma Dos', projection3: 'GESOP', projection4: 'Election-day poll 4',
+                       projection5: 'SW Demoscopia', projection6: 'Demoscopia y Servicios' };
 
   window.ES_SHEET = { load, num, isPct, party, TABS, POLL_NAMES };
 })();
